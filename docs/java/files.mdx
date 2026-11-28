@@ -50,16 +50,16 @@ This is because, once the file is mapped into memory, all read/write operations 
 memory access instructions and not system calls.
 
 Since loading any file from ROM into memory includes the [page cache](../computers/memory-paging.mdx#swapping),
-writing or reading data, it will be directly happening on the page cache.
-Writing to page cache avoid IO since updating page cache will mark the pages as dirty and
-kernel will automatically flush the changes to disk.
+writing or reading data will be happening directly on the page cache.
+Writing to page cache avoids IO since updating page cache will only mark the pages as dirty and
+kernel will automatically flush the changes to disk asynchronously.
 :::
 
 In this case, the file is loaded into the memory and
 then this part of memory address is mapped into the JVM process's memory space.
 
 :::tip mmap()
-MappedByteBuffer is Java's wrapper to mmap() function.
+MappedByteBuffer is Java's wrapper to [mmap()](../storage/page-cache#mmap-and-page-cache) function.
 Even the fileChannel.map() does the same.
 :::
 
