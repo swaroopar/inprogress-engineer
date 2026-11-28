@@ -5,6 +5,16 @@ import { ThemeImage } from '../../src/components/ThemeImage';
 inode is a short form for **index node**.
 This is just like an index to access the file itself.
 
+:::important There are two inodes and two dentries
+
+1. on-disk inode and dentries - This is filesystem specific and is stored in the disk.
+   When this inode is read, the data is deserialized into a filesystem specific C structure.
+2. in-memory inode and dentries - This is a kernel data structure which is created when the file is accessed.
+   It's created by reading the on-disk inode and storing it in memory.
+   :::
+
+<ThemeImage src='/img/storage-inode-creation.excalidraw.png' alt='inode-data' />
+
 :::danger inode is used for all IO
 Linux uses an inode structure for all IO operations even though it's mainly used for files.
 
@@ -13,10 +23,10 @@ For other IO operations such as sockets, the inode structure has information tha
 This page describes only the inode data structure for real files.
 :::
 
-:::tip inode is an ext4 concept
-inode is just a Linux ext4 file system concept.
-NTFS used in Windows also has a similar concept,
-but it's called MFT - Master File Table.
+:::tip inode is a Unix concept
+inode is a concept that was introduced in Unix.
+But there are filesystems that don't use inodes at all.
+But the driver of the filesystem must implement the inode structure to be compatible with Linux kernel.
 :::
 
 Every file and directory has an **inode** object linked to it.
@@ -29,7 +39,7 @@ This is just an index number in the inode table
 which then has a mapping to the corresponding address of inode structure of the file.
 :::
 
-<ThemeImage src='/img/files-inode.excalidraw.png' alt='inode-data' />
+<ThemeImage src='/img/storage-files-inode.excalidraw.png' alt='inode-data' />
 
 ## inode contents
 
