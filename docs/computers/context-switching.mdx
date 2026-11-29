@@ -7,6 +7,15 @@ Context switching in CPU happens in two different ways.
 
 ## Context Switch by OS - Software Switch
 
+:::important two types of OS context switch
+The most normal switch is where the timer fires and the interrupt handler of the OS switches CPU to another thread.
+
+Another case is where the system call triggers an asynchronous IO operation such as reading a file from disk.
+The system call sees the data isn't yet in memory. It issues the IO request to the disk and then blocks itself.
+The same system call directly calls the OS scheduler to switch to another thread.
+All happens in one single thread of execution.
+:::
+
 When the OS switches context, it saves the current CPU context.
 It uses a structure called the **Process Control Block**.
 This sits in the process's memory, set up when the process is created.
@@ -19,6 +28,8 @@ The data needed to reschedule the thread is copied to the PCB.
 When the OS reschedules a thread, it copies all the data back from the PCB.
 The CPU can continue where it left off.
 :::
+
+:::important w
 
 ### Process with multiple threads
 

@@ -8,7 +8,7 @@ CPU executes whatever code is available at the instruction pointer.
 It can't simply directly handover or call the kernel code like a function call.
 
 It will use its hardware circuits to copy existing CPU state to a stack
-and also update the interrupt handler's memory location to the instruction pointer register itself.
+and also update the interrupt handler's code location to the instruction pointer register itself.
 :::
 
 <ThemeImage src='/img/computer-cpu-interrupt-handler.excalidraw.png' alt='interrupt handlers' />
