@@ -8,6 +8,13 @@ Whenever the timer reaches the configured value, it generates an interrupt to th
 CPUs don't have concept of time. They only have a concept of clock cycles.
 Knowing the frequency of the clock cycles, we convert this into time.
 
+:::tip CPU cycle frequency vs timer frequency
+These are two different things and also have different values.
+
+For example, CPU cycle frequency can have an impact due to thermal throttling.
+But the timer frequency is always constant.
+:::
+
 <ThemeImage src='/img/computers-hardware-timers.excalidraw.png' alt='timers' />
 
 :::important one-shot vs periodic timer
@@ -42,7 +49,7 @@ During boot, this information is fetched using a CPU instruction and stored in t
 
 ## Context Switching with Timers
 
-Kernel uses this feature of CPU to implement [context switching](computers/context-switching#context-switch-by-os---software-switch).
+Kernel uses this feature of CPU to implement [context switching](computers/context-switching#context-switch-by-os - software-switch).
 
 ## Counters for maintaining time
 
