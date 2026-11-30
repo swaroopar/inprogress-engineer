@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -9,57 +9,244 @@ h3,
 h4,
 h5 {
     font-family: 'Inter', sans-serif;
-    font-weight: 700;
+    font-weight: 600;
+    letter-spacing: -0.01em;
 }
 
-/* You can override the default Infima variables here. */
+/* Engineering log theme: quiet neutrals, one blue accent, mono for small labels. */
 :root {
-    --pk-blue: #0054ad;
-    --pk-green: #b8fb3c;
+    --ifm-color-primary: #1f6feb;
+    --ifm-color-primary-dark: #1c64d4;
+    --ifm-color-primary-darker: #1a5ec8;
+    --ifm-color-primary-darkest: #1650a5;
+    --ifm-color-primary-light: #3a81ee;
+    --ifm-color-primary-lighter: #4689ef;
+    --ifm-color-primary-lightest: #6aa0f2;
 
-    --ifm-color-primary: var(--pk-blue);
-    --ifm-color-primary-dark: #004c9c;
-    --ifm-color-primary-darker: #004793;
-    --ifm-color-primary-darkest: #003b79;
-    --ifm-color-primary-light: #005cbe;
-    --ifm-color-primary-lighter: #0061c7;
-    --ifm-color-primary-lightest: #006de1;
-    --ifm-code-font-size: 95%;
+    --ifm-background-color: #fbfbfa;
+    --ifm-background-surface-color: #fbfbfa;
+    --ifm-font-color-base: #1d1f23;
+    --ifm-color-emphasis-200: #e6e6e3;
+    --site-muted: #6f747c;
+    --site-surface: #f1f1ee;
+
     --ifm-font-family-base: 'Inter', sans-serif;
-    --ifm-font-size-base: 80%;
+    --ifm-font-family-monospace: 'JetBrains Mono', ui-monospace, monospace;
+    --ifm-font-size-base: 87.5%;
+    --ifm-line-height-base: 1.7;
+    --ifm-code-font-size: 90%;
     --ifm-navbar-padding-vertical: 5px;
-    --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.1);
+    --ifm-navbar-shadow: none;
+    --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.06);
 
     --ifm-footer-background-color: transparent;
-    --ifm-footer-padding-vertical: calc(var(--ifm-spacing-vertical) * 3);
-
-    --ifm-global-radius: 0.3rem;
+    --ifm-global-radius: 4px;
     --ifm-footer-padding-vertical: 2rem;
     --ifm-footer-padding-horizontal: 0;
     --ifm-footer-link-horizontal-padding: 1rem;
 }
 
-/* For readability concerns, you should choose a lighter palette in dark mode. */
-[data-theme='dark'] {
-    --ifm-color-primary: var(--pk-green);
-    --ifm-color-primary-dark: #adfa1e;
-    --ifm-color-primary-darker: #a7fa0e;
-    --ifm-color-primary-darkest: #8cd504;
-    --ifm-color-primary-light: #c3fc5a;
-    --ifm-color-primary-lighter: #c9fc6a;
-    --ifm-color-primary-lightest: #d9fd97;
-    --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
-    --ifm-background-color: #101010;
-    --ifm-background-surface-color: #101010;
+/* html[...] so these beat Infima's own html[data-theme='dark'] defaults. */
+html[data-theme='dark'] {
+    --ifm-color-primary: #79a8ff;
+    --ifm-color-primary-dark: #5893ff;
+    --ifm-color-primary-darker: #4789ff;
+    --ifm-color-primary-darkest: #146aff;
+    --ifm-color-primary-light: #9abdff;
+    --ifm-color-primary-lighter: #aac7ff;
+    --ifm-color-primary-lightest: #dbe7ff;
+
+    --ifm-background-color: #111318;
+    --ifm-background-surface-color: #111318;
+    --ifm-font-color-base: #e3e5e9;
+    --ifm-color-emphasis-200: #22262e;
+    --site-muted: #8a909b;
+    --site-surface: #181b21;
+    --docusaurus-highlighted-code-line-bg: rgba(255, 255, 255, 0.06);
 }
 
-html[data-theme='dark'] .navbar {
+.navbar {
     border-bottom: 1px solid var(--ifm-color-emphasis-200);
+}
+
+.navbar__title {
+    font-family: var(--ifm-font-family-monospace);
+    font-weight: 500;
 }
 
 .footer {
     border-top: 1px solid var(--ifm-color-emphasis-200);
     text-align: center;
+}
+
+.theme-code-block {
+    border: 1px solid var(--ifm-color-emphasis-200);
+    box-shadow: none;
+}
+
+/* Home page: one narrow column, three parts with the same label style */
+.home {
+    max-width: 720px;
+    padding-top: 4rem;
+    padding-bottom: 4rem;
+    display: grid;
+    gap: 3rem;
+}
+
+.home-hello {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+}
+
+.home-hello__avatar {
+    width: 64px;
+    height: 64px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    overflow: hidden;
+}
+
+.home-hello__avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.home-hello__title {
+    font-size: 1.15rem;
+    font-weight: 600;
+    margin: 0 0 0.25rem;
+}
+
+.home-hello__sub {
+    color: var(--site-muted);
+    margin: 0;
+}
+
+.home-section__label {
+    font-family: var(--ifm-font-family-monospace);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--site-muted);
+    margin: 0 0 0.75rem;
+    display: flex;
+    justify-content: space-between;
+}
+
+.home-section__label span {
+    text-transform: none;
+    letter-spacing: 0;
+}
+
+/* Topic stack: one full-width bar per layer, darker toward the hardware */
+.topic-stack {
+    display: grid;
+    gap: 4px;
+}
+
+.topic-stack__bar {
+    display: grid;
+    grid-template-columns: 7rem minmax(0, 1fr);
+    align-items: center;
+    gap: 1rem;
+    padding: 0.6rem 1rem;
+    border: 1px solid var(--ifm-color-emphasis-200);
+    border-radius: 4px;
+    background: color-mix(in srgb, var(--ifm-color-primary) calc(var(--depth) * 1.4%), var(--site-surface));
+}
+
+.topic-stack__name {
+    font-family: var(--ifm-font-family-monospace);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--site-muted);
+}
+
+.topic-stack__topics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
+    min-width: 0;
+}
+
+.topic-stack__topic {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.4rem;
+    color: var(--ifm-font-color-base);
+    white-space: nowrap;
+}
+
+.topic-stack__topic em {
+    font-family: var(--ifm-font-family-monospace);
+    font-size: 0.75rem;
+    font-style: normal;
+    color: var(--site-muted);
+}
+
+.topic-stack__new {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--adm-tip);
+    align-self: center;
+}
+
+.topic-stack__legend {
+    margin: 0.75rem 0 0;
+    font-size: 0.8rem;
+    color: var(--site-muted);
+}
+
+@media (max-width: 600px) {
+    .topic-stack__bar {
+        grid-template-columns: 1fr;
+        gap: 0.25rem;
+    }
+}
+
+.home-about p {
+    margin: 0 0 0.75rem;
+}
+
+.til-log {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.til-log li {
+    display: grid;
+    grid-template-columns: 6.5rem 1fr auto;
+    gap: 1rem;
+    align-items: baseline;
+    padding: 0.6rem 0;
+    border-top: 1px solid var(--ifm-color-emphasis-200);
+}
+
+.til-log a {
+    color: var(--ifm-font-color-base);
+    min-width: 0;
+}
+
+.til-log time,
+.til-log span {
+    font-family: var(--ifm-font-family-monospace);
+    font-size: 0.8rem;
+    color: var(--site-muted);
+}
+
+@media (max-width: 600px) {
+    .til-log li {
+        grid-template-columns: 1fr;
+        gap: 0.1rem;
+    }
 }
 
 .header-github-link {
@@ -109,17 +296,17 @@ html[data-theme='dark'] .navbar {
 }
 
 .header-github-link:hover {
-    background: url('data:image/svg+xml;charset=utf-8, <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="%230054ad" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-github"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>')
+    background: url('data:image/svg+xml;charset=utf-8, <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="%231f6feb" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-github"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>')
         no-repeat;
 }
 
 .header-linkedin-link:hover {
-    background: url('data:image/svg+xml;charset=utf-8, <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="%230054ad" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-linkedin"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>')
+    background: url('data:image/svg+xml;charset=utf-8, <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="%231f6feb" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-linkedin"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>')
         no-repeat;
 }
 
 .header-resume-link:hover {
-    background: url('data:image/svg+xml;charset=utf-8, <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="%230054ad" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-briefcase-business"><path d="M12 12h.01"/><path d="M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><path d="M22 13a18.15 18.15 0 0 1-20 0"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg>')
+    background: url('data:image/svg+xml;charset=utf-8, <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="%231f6feb" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-briefcase-business"><path d="M12 12h.01"/><path d="M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><path d="M22 13a18.15 18.15 0 0 1-20 0"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg>')
         no-repeat;
 }
 
@@ -139,17 +326,17 @@ html[data-theme='dark'] .navbar {
 }
 
 [data-theme='dark'] .header-linkedin-link:hover {
-    background: url('data:image/svg+xml;charset=utf-8, <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="%23B8FB3C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-linkedin"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>')
+    background: url('data:image/svg+xml;charset=utf-8, <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="%2379a8ff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-linkedin"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>')
         no-repeat;
 }
 
 [data-theme='dark'] .header-github-link:hover {
-    background: url('data:image/svg+xml;charset=utf-8, <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="%23B8FB3C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-github"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>')
+    background: url('data:image/svg+xml;charset=utf-8, <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="%2379a8ff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-github"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>')
         no-repeat;
 }
 
 [data-theme='dark'] .header-resume-link:hover {
-    background: url('data:image/svg+xml;charset=utf-8, <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="%23B8FB3C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-briefcase-business"><path d="M12 12h.01"/><path d="M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><path d="M22 13a18.15 18.15 0 0 1-20 0"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg>')
+    background: url('data:image/svg+xml;charset=utf-8, <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="%2379a8ff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-briefcase-business"><path d="M12 12h.01"/><path d="M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><path d="M22 13a18.15 18.15 0 0 1-20 0"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg>')
         no-repeat;
 }
 

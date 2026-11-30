@@ -1,3 +1,58 @@
-.alert > div:first-child {
-    text-transform: capitalize;
+/* Callout blocks: thin colored line, light tint, mono label. */
+:root {
+    --adm-note: #5d6470;
+    --adm-tip: #1a7f4b;
+    --adm-info: #1f6feb;
+    --adm-warning: #b26a00;
+    --adm-danger: #c4302b;
+}
+
+html[data-theme='dark'] {
+    --adm-note: #9aa1ad;
+    --adm-tip: #4cc38a;
+    --adm-info: #79a8ff;
+    --adm-warning: #f0b24a;
+    --adm-danger: #ff7b72;
+}
+
+.theme-admonition {
+    --adm-color: var(--adm-note);
+    --ifm-alert-foreground-color: var(--ifm-font-color-base);
+    color: var(--ifm-font-color-base);
+    background: color-mix(in srgb, var(--adm-color) 7%, transparent);
+    border: 0;
+    border-left: 2px solid var(--adm-color);
+    border-radius: 0 4px 4px 0;
+    box-shadow: none;
+    padding: 0.75rem 1rem;
+}
+
+.theme-admonition.alert--success {
+    --adm-color: var(--adm-tip);
+}
+
+.theme-admonition.alert--info {
+    --adm-color: var(--adm-info);
+}
+
+.theme-admonition.alert--warning {
+    --adm-color: var(--adm-warning);
+}
+
+.theme-admonition.alert--danger {
+    --adm-color: var(--adm-danger);
+}
+
+.theme-admonition [class*='admonitionHeading'] {
+    color: var(--adm-color);
+    font-family: var(--ifm-font-family-monospace);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 0.4rem;
+}
+
+.theme-admonition [class*='admonitionIcon'] {
+    display: none;
 }
