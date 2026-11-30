@@ -9,11 +9,12 @@ It's not a programming language.
 WASM means **assembly language for the web**.
 It's a low-level assembly like language that runs in the browser.
 
-:::important WASM is not a programming language
+:::important WASM isn't a programming language
+
 1. WASM is a compiler target. It takes code written in other languages and compiles it to WASM.
 2. It's similar to JVM. Write code in Java, Kotlin or Scala and compile it to JVM bytecode.
 3. Similarly, WASM also produces a bytecode that can be executed in any runtime.
-:::
+   :::
 
 <ThemeImage src='/img/browsers-wasm-generation.excalidraw.png' alt='wasm-generation' />
 
@@ -22,13 +23,12 @@ It's a low-level assembly like language that runs in the browser.
 An application written in any application is compiled into WASM bytecode.
 This is why WASM is called a compiler target.
 
-WASM Compiler generates byte code very similar to java.
+WASM Compiler generates byte code similar to java.
 The runtime engine does minimal work to generate the native code at runtime.
 
-:::important WASM is not a programming language
+:::important WASM isn't a programming language
 Nobody writes code in WASM. It's always generated from other languages.
 :::
-
 
 ## WASM Runtime
 
@@ -83,10 +83,10 @@ The engine then schedules the host function in the instruction pointer to run.
 
 :::danger WASI specifications are only names
 WASI is an agreed set of names of host functions that every host environment can provide.
-These are not mandatory.
+These aren't mandatory.
 For example, a function for reading file can be called anything.
-But WASI provides a standard name for it. So the compiler generates standard names for the host functions.
-All runtime will provide implementations for these standard names.
+But WASI provides a standard name for it. The compiler generates standard names for the host functions.
+All runtime implementations will provide implementations for these standard names.
 :::
 
 ## QuickJS
