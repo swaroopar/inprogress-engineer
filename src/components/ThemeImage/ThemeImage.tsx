@@ -10,6 +10,9 @@ interface ThemeImageProps {
  * A theme-aware image component that uses CSS filters to adapt to dark mode.
  * This preserves the exact rendering of the original image while inverting colors for dark mode.
  *
+ * Diagrams are saved at 2x pixel scale (Excalidraw plugin setting "PNG save scale").
+ * `srcSet ... 2x` tells the browser so, which keeps them at their normal size but sharp.
+ *
  * @example
  * <ThemeImage
  *   src="/img/diagram.png"
@@ -20,7 +23,7 @@ export function ThemeImage({ src, alt, className }: ThemeImageProps): React.JSX.
     return (
         <>
             <div className={`theme-image-wrapper ${className || ''}`}>
-                <img src={src} alt={alt} className='theme-image' loading='lazy' />
+                <img src={src} srcSet={`${src} 2x`} alt={alt} className='theme-image' loading='lazy' />
             </div>
             <style>{`
                 .theme-image-wrapper {
@@ -31,16 +34,15 @@ export function ThemeImage({ src, alt, className }: ThemeImageProps): React.JSX.
                     max-width: 100%;
                     height: auto;
                     display: block;
+                    /* Light mode: multiply makes the white background see-through,
+                       so the diagram takes the page's off-white color. */
+                    mix-blend-mode: multiply;
                 }
-                /* Dark mode: invert colors and use blend mode to match page background */
-                html[data-theme='dark'] .theme-image-wrapper {
-                    /* Docusaurus dark mode background color */
-                    background-color: #1b1b1d;
-                    border-radius: 0.4rem;
-                }
+                /* Dark mode: invert colors. The white background turns black, and the
+                   screen blend makes black see-through, so the diagram takes the color
+                   of whatever is behind it (page or callout box). */
                 html[data-theme='dark'] .theme-image {
                     filter: invert(1) hue-rotate(180deg);
-                    /* Screen blend mode makes black transparent, letting wrapper background show */
                     mix-blend-mode: screen;
                 }
             `}</style>

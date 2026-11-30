@@ -2,6 +2,7 @@ import { themes as prismThemes } from 'prism-react-renderer';
 import type { Config } from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
 import { tailwindPlugin } from './plugins/tailwind-plugin';
+import { homePagePlugin } from './plugins/home-page-plugin';
 import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
 
@@ -11,6 +12,7 @@ const config: Config = {
     favicon: 'img/favicon.ico',
     plugins: [
         tailwindPlugin,
+        homePagePlugin,
         [
             '@docusaurus/plugin-ideal-image',
             {
@@ -71,30 +73,25 @@ const config: Config = {
     ],
     themeConfig: {
         navbar: {
-            title: 'Swaroop Raghupathy',
-            logo: {
-                alt: 'SR',
-                src: 'img/icon-light.png',
-                srcDark: 'img/icon-dark.png',
-            },
+            title: '~/inprogress-engineer',
             items: [
                 {
                     type: 'doc',
                     docId: 'introduction',
                     position: 'left',
-                    label: 'TIL',
+                    label: 'til',
                     title: 'Today I Learnt',
                 },
                 {
                     to: '/talks',
                     position: 'left',
-                    label: 'Talks',
+                    label: 'talks',
                     title: 'Talks at Events',
                 },
                 {
                     to: '/why',
                     position: 'left',
-                    label: 'Why?',
+                    label: 'why',
                     title: 'Why inprogress-engineer',
                 },
                 {
@@ -154,7 +151,7 @@ const config: Config = {
         },
         prism: {
             theme: prismThemes.github,
-            darkTheme: prismThemes.dracula,
+            darkTheme: prismThemes.oneDark,
         },
         algolia: {
             appId: 'I405GGM9PX',
