@@ -21,7 +21,7 @@ function Hello() {
             </div>
             <div>
                 <h1 className='home-hello__title'>Hi, I'm Swaroop. Software engineer.</h1>
-                <p className='home-hello__sub'>What I learnt, written down so I don't forget.</p>
+                <p className='home-hello__sub'>converting ephemeral knowledge into eternal.</p>
             </div>
         </header>
     );
