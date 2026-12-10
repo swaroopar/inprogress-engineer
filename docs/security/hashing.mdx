@@ -27,10 +27,29 @@ The output contains 256-bit array.
 Every 4 bit is represented by a hexadecimal character.
 Therefore, the data what we see at the end is 64 characters.
 
+:::warning chunking in SHA-256
+The algorithm doesn't provide hash of entire data at once.
+The data is chunked into smaller piece first.
+First piece is hashed. Then the second piece appened with hash of the previous output and hashed.
+
+\[
+H_i = Compress(H_{i-1}, Block_i)
+\]
+:::
+
 ## HMAC - Hash-based Message Authentication Code
 
 HMAC is a specific type of hashing algorithm that uses a secret key along with the data to produce a hash.
 This ensures that only the parties with the secret key can verify the integrity of the data.
+
+:::important MAC vs HMAC
+Earlier only MAC existed but it had a vulnerability.
+MAC just uses a secret key as the first data chunk in SHA-256 hashing of the data.
+This means, if the size of the secret key is guessed then we know how to split the chunks,
+add more data and corresponding padding.
+
+To avoid this, HMAC takes the final output and hashes it once more with the key.
+:::
 
 :::tip Used for Authentication
 Since HMAC uses a secret key, it works for user auth too.
