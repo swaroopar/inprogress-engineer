@@ -7,7 +7,7 @@ the attention, softmax and matrix multiplication are calculated as separate step
 The inference engine calls different GPU kernel operations at each step.
 
 :::warning Normal attention needs memory bandwidth
-During normal attention, the intermediate results are stored in GPU memory.
+During normal attention, the partial results are stored in GPU memory.
 This needs to be read and written multiple times during the attention calculation.
 
 Flash attention reduces the memory traffic.
@@ -30,7 +30,7 @@ Each tile is worked on independently.
 The softmax calculation has two steps. See [softmax details here](../mathematics/softmax).
 These two steps are done at different stages in flash attention
 
-1. Perform KV multiplication for each K and V tiles that has causal impact on the Q tile.
+1. Multiply each K and V tile that affects the Q tile.
 2. Calculate the exponentiation for scores in KV output - softmax step 1.
 3. Calculate the sum of exponentiation values for each tile - softmax step 2a.
 4. Already perform V multiplication on the exponentiation values.

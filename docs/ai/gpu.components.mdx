@@ -43,7 +43,7 @@ Whenever thread switching happens, unlike CPU the registers must not be copied o
 To understand kernels, it's important to have both software and hardware mental models.
 
 :::tip Grid vs Blocks vs Threads
-Grid is a collection of many small cubes called threads.
+Grid is a collection of many small cubes called blocks.
 Every block is a collection of many smaller cubes called threads.
 
 This is exactly what we define when we write a kernel execution strategy -

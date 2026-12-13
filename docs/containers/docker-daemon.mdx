@@ -12,8 +12,7 @@ Docker daemon is the orchestrator for container operations.
 The docker CLI is just a client to communicate with the docker daemon.
 
 :::info Comparison with kubelet
-We must understand how kubelet orchestrates CNI, CDI, CSI and finally the CRI
-plugins to create the container.
+Know how kubelet calls the CNI, CDI, CSI and CRI plugins to create a container.
 Docker daemon works similarly.
 :::
 
@@ -37,8 +36,8 @@ In this case, even remote docker clients can connect to the docker daemon over t
 
 1. **As root** - Here the docker daemon runs as root and has full access to the host system.
 2. **As root but with user namespace** - The docker daemon is started with user namespace config enabled.
-   In this case, the users in the container namespace are mapped to a non-root user on the host system.
-3. **rootless docker** - In this case, the docker daemon runs as a non-root user and has limited access to the host system.
+   Users in the container namespace map to a non-root user on the host.
+3. **Rootless docker** - The daemon runs as a normal user. It has limited access to the host.
    This changes everything. For example, Docker networking can't be used as before.
 
 :::important User namespace not used by default

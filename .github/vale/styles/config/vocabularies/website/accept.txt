@@ -243,3 +243,4 @@ Frankenprompt
 multicore
 totient
 coprime
+polynomially

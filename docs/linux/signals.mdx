@@ -16,13 +16,12 @@ They don't need special privileges.
 
 Signals are processed in two different ways by the kernel.
 
-- **Process currently in user mode** - In this case, the signal is received by the kernel, and
-  it forwards it to the process.
-  The forwarding is done by writing it to the process's **process** structure.
+- **Process in user mode** - The kernel gets the signal and passes it to the process.
+  It does this by writing it to the process's **process** structure.
 
-- **Process already in kernel mode** - If a signal arrives during a system call, the kernel handles it differently.
-  The application is already in the kernel mode so the kernel will handle it immediately.
-  It's handled by scheduling the handler for execution.
+- **Process in kernel mode** - A signal may arrive during a system call.
+  The process is already in kernel mode, so the kernel handles it at once.
+  It schedules the handler to run.
 
 ## Default Signal Handling
 

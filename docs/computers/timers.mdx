@@ -9,7 +9,7 @@ CPUs don't have concept of time. They only have a concept of clock cycles.
 Knowing the frequency of the clock cycles, we convert this into time.
 
 :::tip CPU cycle frequency vs timer frequency
-These are two different things and also have different values.
+These are two different things. They have different values.
 
 For example, CPU cycle frequency can have an impact due to thermal throttling.
 But the timer frequency is always constant.
@@ -37,12 +37,13 @@ When the counter value matches the configured value in timer, it generates an in
 
 ## How counter knows the time has lapsed?
 
-Counter is a register in the CPU which can be read by any process using a specific instruction.
-The value in this register is incremented by every clock cycle coming from the external signal source
+The counter is a CPU register.
+Any process can read it with one instruction.
+Every clock cycle from the external signal source adds one to its value.
 
 :::danger counter isn't a clock
 The counter only counts number of signals received.
-And the frequency of the generated signal is used to convert this into time and vice versa.
+The signal's frequency turns this count into time, and the other way around.
 
 During boot, this information is fetched using a CPU instruction and stored in the kernel.
 :::
