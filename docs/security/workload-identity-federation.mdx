@@ -5,7 +5,7 @@ import { ThemeImage } from '../../src/components/ThemeImage';
 Workload Identity Federation lets services use **short-lived credentials** instead of long-lived service account keys.
 
 :::tip Federation in OIDC
-It's all about accepting and trusting identifications and assertions from another domain.
+Federation means trusting IDs and claims from another domain.
 :::
 
 ## Meaning of the terms
@@ -26,7 +26,7 @@ The entire JWT is still in plain text.
 
 :::info How the domain is identified?
 The remote domain can have federations with multiple domains.
-It uses the **iss** key in the JWT to identify the actual domain that's sending the JWT.
+The **iss** key in the JWT names the domain that sent it.
 :::
 
 <ThemeImage src='/img/security-wif.excalidraw.png' alt='WIF' />

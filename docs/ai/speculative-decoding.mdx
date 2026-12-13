@@ -8,10 +8,10 @@ Speculative decoding is a technique to generate multiple tokens at once.
 
 :::danger Speculative Decoding and Sparse Models not the same
 
-- Models which run through the entire neural network to predict the next token are called **dense models**.
+- **Dense models** run the whole neural network to predict each token.
 
-- Models which run through a part of neural network to predict the next token are called **sparse models**.
-  Sparse models are quick and have only a fraction of the entire model parameters active for a given request.
+- **Sparse models** run only part of the neural network for each token.
+  Only a small share of the parameters is active for a request, so they're quick.
   Mixture of Experts (MoE) is a type of sparse model.
   :::
 
@@ -28,8 +28,9 @@ Speculative decoding is a technique to generate multiple tokens at once.
 Both drafters propose a batch of next tokens.
 The main model selects one or more or all tokens from the proposed batch.
 
-In DFlash 2, additionally the score for each position is provided based on how well it fits the adjacent token.
+DFlash 2 also scores each position.
+The score shows how well the token fits its neighbor.
 
 :::important configuration to control the size of proposed tokens
-The model has a parameter where we can configure the number of tokens to be proposed by the drafter.
+You can set how many tokens the drafter proposes.
 :::

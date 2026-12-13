@@ -27,8 +27,8 @@ This is just the address of the first byte in the 4KB memory page.
 Whenever CPU reads or writes to a memory address,
 it's not referring to the actual address in the physical memory (RAM).
 
-Instead, it's referring to the virtual address pointer and
-then uses MMU (Memory Management Unit) to translate it to the actual physical address pointer.
+Instead, it uses a virtual address.
+The MMU (Memory Management Unit) turns it into the real physical address.
 
 <ThemeImage src='/img/computer-memory-pages.excalidraw.png' alt='page table' />
 
@@ -63,8 +63,8 @@ Otherwise, we will have to have all page tables allocated beforehand and must be
 <ThemeImage src='/img/page-fault-types.excalidraw.png' alt='page-fault-types' />
 
 :::info File backed pages
-This type of pages is used for loading the application itself in the memory
-and also when the application wants to load any file from disk into memory.
+These pages load the application itself into memory.
+They also load any file the application reads from disk.
 
 A good example is, java binary loads itself
 and then how java loads the jar file.
@@ -113,8 +113,9 @@ Bigger the page size means, more bits are needed to index the page.
 
 ### Handling Page Fault
 
-Paging fault is a type of exception trapped by CPU when MMU sees that the address requested for
-isn't present in RAM (present flag is 0) and lets kernel handle it.
+A page fault is a CPU exception.
+It happens when the MMU sees that the page isn't in RAM (present flag is 0).
+The kernel then handles it.
 
 Kernel loads the paged memory back to memory and asks CPU to retry the user process.
 
@@ -133,8 +134,9 @@ Java provides higher level abstraction and checks and then throws Null Pointer E
 
 ## Swapping
 
-Swapping is related to paging but in case of swapping the entire process memory is moved to disk
-whereas in case of paging, only specific pages from multiple processes are moved to disk.
+Swapping is related to paging.
+Swapping moves the whole memory of a process to disk.
+Paging moves only some pages, from many processes.
 
 :::important paging and swapping
 Paging is about loading only what's necessary or when it's first requested.

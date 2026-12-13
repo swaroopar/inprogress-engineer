@@ -24,6 +24,7 @@ A secret key is exchanged during the handshake and that key is used to encrypt t
 
 RSA uses **exponential modulus**.
 The actual data is exponentially multiplied on a modular clock.
+These exponents are the public and private keys.
 When the same base is multiplied with different values on a modular clock,
 they land on the same number.
 
@@ -38,15 +39,28 @@ The mathematical operations happens at two phases.
 :::important Locking and unlocking
 The main mathematical process is to run exponential of the hash value on a modular clock.
 
-1. **Locking** - run the modular exponentiation of the hash value with the private key on a modular clock.
+1. **Locking** - run the modular exponentiation of the hash (of the original data) with the private key on a modular clock.
 2. **Unlocking** - take this result and again run the modular exponentiation with public key on the same modular clock.
    :::
 
 <ThemeImage src='/img/security-signing.excalidraw.png' alt='signing-rsa' />
 
+:::danger Where does the polynomial time come from?
+Most important thing - polynomial time computations take lower time compared to exponential.
+It's the polynomial time feature of the RSA algorithm that makes computing encryption and decryption faster.
+
+Whenever the private or public key size is increased,
+the computation time increases polynomially and not exponentially.
+
+If the reverse computation also takes polynomial time, then the algorithm is broken.
+:::
+
 :::tip Content of the keys
 They're nothing but numbers.
 It's written in files in hexadecimal format.
+
+It contains the public key as well as the modulo.
+Both are put together and base 64 encoded.
 :::
 
 ## Mathematics on text?
@@ -59,6 +73,7 @@ Actual text data is represented as numbers. The numbers are then used in the mat
 ## Number in the protocol name
 
 The number is the protocol name refers to the **size of the modulo number**.
+This means the number of bits the number needs.
 
 :::important how's modulo decided?
 The size is chosen first, as a design decision, and then the primes are picked to fit it.
@@ -68,10 +83,9 @@ Generate two random primes of half that size: 1024 bits each.
 Multiply them. The product comes out with 2048 bits.
 :::
 
-## Euler Theorem
+## Euler's totient
 
-1. For a value N, all coprime numbers of N are counted. This count is called the **Euler's totient** of N.
-2. If number **a** and **N** are coprime, then a^φ(N) leaves remainder 1 when divided by N.
+For a value N, all coprime numbers of N are counted. This count is called the **Euler's totient** of N.
 
 :::danger important terms
 co-prime - Two numbers are co-prime if they don't have any common factors except 1.

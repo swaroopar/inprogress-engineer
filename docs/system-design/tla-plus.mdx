@@ -2,37 +2,44 @@ import { ThemeImage } from '../../src/components/ThemeImage';
 
 # TLA+
 
-Whenever we read about TLA+, it's referred as formal verification method.
+TLA+ is referred to as formal verification method.
 I always misunderstood it as a way to test software.
 
 :::tip what's formal verification?
-It uses mathematical methods to verify something.
+It uses mathematical methods to verify anything.
 We use mathematical symbols and terms to describe the properties of the system.
 :::
 
 :::important TLA+ doesn't test code but the requirements itself
-TLA+ tests only requirements.
+TLA+ tests specifications only and not the code.
 We define the system's expected behavior using its DSL.
 :::
 
 ## Describing the system
 
-Main mental model is to keep in mind that we use TLA to describe the state machine of the application.
+Main mental model is that we use TLA+ to describe the state machine of the application.
 Meaning, we define valid states and transitions between states.
 
 1. **state** - Not defined in the TLA+ code.
-   We only write all possible variables and define a start node which has the initial values for these variables.
+   We only write all possible variables and define a start node which has the initial values of these variables.
 2. **action** - This is defined in the TLA+ code.
-   Here write for every action, what must the current state which is the origin node
-   and what must the next state which is the destination node.
+   It defines a step in the application. It doesn't define the actual code but the expected output of the system.
+   It defines which variable states can trigger this action and
+   what will be the variable states after this action is completed.
+3. **specifications** - Defines the initial state and the possible transitions of the system.
+4. **properties** - The properties of the system that must hold good when the transitions are tested.
+
+:::tip action's boolean output and it's states
+An action describes a pair of states.
+A current state that enables the action and the after state that the action will set if its executed.
+
+The boolean output in the action definition is only used by the model checker.
+It's used to figure out which current and next states means an action is **executed**.
+:::
 
 <ThemeImage src='/img/system-design-tla.excalidraw.png' alt='tla-plus' />
 
-Once we've the expected behavior defined,
-the model checker tests the described model by generating all possible states and transitions of the system.
-Keep in mind that the actual code is never tested at all.
-
-:::warning gap in the process
+:::warning gaps in the process
 It can happen that the code itself is correct but system requirements is described wrongly.
 This will be flagged as defect which is actually not.
 :::
@@ -41,11 +48,47 @@ This will be flagged as defect which is actually not.
 
 The symbols used in TLA+ have different meanings compared to other programming languages.
 
-1. **==** means assignment.
+1. **==** means operator. Just like a variable name or a function name.
 2. **=** means comparison. Returns TRUE or FALSE.
 
 :::important Boolean everywhere
-TLA+ uses boolean everywhere.
-We see that in any code written in TLA+.
-It's used to define valid actions, valid states, etc
+We see a lot of boolean in any code written in TLA+.
+It's used to define valid actions, valid states, etc.
 :::
+
+## Temporal Properties
+
+1. **liveness** - This property refers to a specific state's behavior in an execution.
+   Meaning a specific state must eventually reach a certain value in the execution.
+2. **fairness** - This refers to a scheduling assumption.
+   It means, if an action is enabled then the system will execute it eventually.
+   Meaning the system will be **fair** to the specified action,
+   and the model checker also must definitely execute that action.
+
+:::important What's an execution?
+An execution is a sequence of state transitions.
+
+At each step, an enabled action can lead to a next state.
+
+That next state becomes the current state for the following step.
+:::
+
+:::danger specifications vs properties
+These two terms are often confused and also interchanged.
+Specifications describes the entire state machine of the system.
+Whereas properties are the assertions the system must satisfy during the execution.
+
+Invariants, liveness and fairness are all properties of the system.
+:::
+
+## Model Checker
+
+Model checker does the following steps in a loop.
+
+1. Starts with the initial state.
+2. Determines all possible next states combinations. This is the key.
+3. **An action is enabled**, if the current state matches
+   and one of the possible next state combinations matches the action definition.
+4. **An action is executed**, if that exact possible next state combination is chosen by the model checker.
+5. It chooses one action and executes it. The current state is updated to the next state.
+6. For every action TRUE, continues to figure out all possible next actions using the same loop above.
