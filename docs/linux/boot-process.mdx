@@ -9,11 +9,7 @@ The only question is who controls which instructions run.
 
 At boot, the CPU runs instructions from a fixed address. That address is the BIOS.
 
-Next, the BIOS loads the bootloader into memory. The CPU then runs the bootloader.
-
-Next, the bootloader loads the kernel into memory. The CPU starts to run it.
-The kernel then takes control of the CPU. It runs its instructions, sets up the devices,
-and makes the system ready for userspace apps.
+<ThemeImage src='/img/linux-initial-boot-process.excalidraw.png' alt='boot process' />
 
 :::important memory means RAM only
 When we say memory, we mean only RAM.
