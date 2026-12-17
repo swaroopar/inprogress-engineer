@@ -1,0 +1,23 @@
+import { ThemeImage } from '../../src/components/ThemeImage';
+
+# Copy on Write
+
+:::tip mental model for the name
+A copy happens when write to a shared read-only memory page happens.
+The page is copied and then the new data is written or updated.
+:::
+
+Copy on write is one of the features that's possible due to the [paging](./memory-paging.mdx).
+The virtual memory maps multiple processes to the same physical memory address but with a **private** flag.
+
+This means, whenever such a page is written to, the kernel copies that page into a new physical memory location
+and then writes to it.
+
+<ThemeImage src='/img/computers-copy-on-write.excalidraw.png' alt='copy-on-write' />
+
+## CoW for disks
+
+Some filesystems also support CoW at disk level.
+
+It means we can make two file names at two different locations to point to the same physical location on disk.
+It's done using the filesystem metadata which stores the physical blocks of a file.
