@@ -1,5 +1,16 @@
 # Systemd Process
 
+:::tip Interrupt handler and systemd process
+It's the kernel that already configures the [timer](../computers/timers.mdx)
+and also the interrupt handler table.
+
+The kernel starts the systemd using the execve() system call.
+In between the timer fires and the kernel scheduler takes over and schedules another process if available.
+
+This means the systemd isn't a mandatory process.
+If there is any other process that has no dependencies, it will be scheduled and executed too.
+:::
+
 This is the first userspace process that's started by the kernel after the boot.
 It's part of the initramfs that's loaded during boot.
 

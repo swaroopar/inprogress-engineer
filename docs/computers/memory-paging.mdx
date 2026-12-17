@@ -134,13 +134,12 @@ Java provides higher level abstraction and checks and then throws Null Pointer E
 
 ## Swapping
 
-Swapping is related to paging.
-Swapping moves the whole memory of a process to disk.
-Paging moves only some pages, from many processes.
+Swapping is the process of moving data from RAM to disk when the RAM is full.
+Operating system tracks which pages across processes aren't actively used and moves them to disk.
 
-:::important paging and swapping
-Paging is about loading only what's necessary or when it's first requested.
-Swapping is moving data out of RAM to allow space for other processes.
+:::important historical difference
+In the past swapping moved the entire memory space of a process to disk.
+But the modern systems only moves selected pages across multiple processes to disk.
 :::
 
 <ThemeImage src='/img/page-swap.excalidraw.png' alt='swapping-oom' />
