@@ -351,3 +351,61 @@ html[data-theme='dark'] {
 .DocSearch-Search-Icon {
     height: 15px !important;
 }
+
+/* Docs sidebar: match the content column (same font, colors, quiet borders). */
+.theme-doc-sidebar-container {
+    border-right: 1px solid var(--ifm-color-emphasis-200) !important;
+}
+
+.theme-doc-sidebar-menu {
+    font-size: 0.9rem;
+    font-weight: 400;
+}
+
+.menu {
+    padding: 1rem 0.75rem;
+}
+
+.menu__link,
+.menu__caret {
+    border-radius: 4px;
+}
+
+.menu__link {
+    color: var(--ifm-font-color-base);
+    padding: 0.3rem 0.6rem;
+    line-height: 1.5;
+}
+
+.menu__link:hover,
+.menu__caret:hover {
+    background: var(--site-surface);
+    color: var(--ifm-font-color-base);
+}
+
+/* Folder names: same font as pages, just a bit bolder */
+.menu__link--sublist {
+    font-weight: 500;
+}
+
+/* Nested lists: a thin guide line instead of deep indents */
+.menu__list .menu__list {
+    margin-left: 0.6rem;
+    padding-left: 0.4rem;
+    border-left: 1px solid var(--ifm-color-emphasis-200);
+}
+
+.menu__link--active:not(.menu__link--sublist) {
+    background: transparent;
+    color: var(--ifm-color-primary);
+    font-weight: 500;
+}
+
+.menu__list-item-collapsible--active,
+.menu__list-item-collapsible:hover {
+    background: transparent;
+}
+
+.menu__list-item:not(:first-child) {
+    margin-top: 0.1rem;
+}

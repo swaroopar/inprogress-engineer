@@ -47,3 +47,29 @@ When the interpreter runs, no app code runs.
 The interpreter is the code that runs.
 It runs the native instructions mapped to each app byte code instruction.
 :::
+
+## Stack traces doesn't match reality
+
+The stack traces logged by java only contains the java methods called.
+Ideally these methods are called by the interpreter which is written in C++.
+
+```java
+void interpret(Method* m, Value* args) {
+    Value locals[m->max_locals];        // this method's local variables
+    int pc = 0;                         // position in this method's bytecode
+    while (true) {
+        switch (m->bytecode[pc++]) {
+            case IADD: ...
+            case INVOKEVIRTUAL: {
+                Method* target = resolve(...);
+                interpret(target, ...);  // a Java call = a recursive C call
+                break;
+            }
+            case RETURN: return;
+        }
+    }
+}
+interpret(YourRunnable.run)   ← C frame, holds locals + pc for YourRunnable.run
+interpret(Thread.run)         ← C frame, holds locals + pc for Thread.run
+JavaCalls::call_virtual
+```

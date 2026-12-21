@@ -9,7 +9,7 @@ export const TOPIC_STACK: { layer: string; topics: string[] }[] = [
     { layer: 'languages', topics: ['java', 'javascript', 'go', 'typescript'] },
     { layer: 'data', topics: ['databases', 'data-model', 'blockchain'] },
     { layer: 'devops', topics: ['containers', 'kubernetes', 'git'] },
-    { layer: 'OS', topics: ['linux'] },
+    { layer: 'OS', topics: ['os', 'linux'] },
     { layer: 'hardware', topics: ['computers', 'network', 'storage'] },
     { layer: 'foundations', topics: ['mathematics', 'algorithms', 'data-structures', 'physics'] },
 ];
