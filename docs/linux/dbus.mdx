@@ -3,9 +3,15 @@ import { ThemeImage } from '../../src/components/ThemeImage';
 # DBus
 
 DBus stands for Desktop Bus.
-It's a message bus system in Linux. It lets different processes talk to each other.
+It's a message bus system in Linux built on top of IPC.
+It lets different processes talk to each other.
 
 <ThemeImage src='/img/linux-dbus.excalidraw.png' alt='DBus' />
+
+:::tip Standardization framework
+Avoids userspace applications building their own way of communicating with each other.
+DBus provides all the necessary infrastructure, APIs and standards for the application to plugin into.
+:::
 
 ## Built on top of Unix Domain Sockets
 
@@ -16,16 +22,16 @@ The producer and consumer processes connect to the daemon through these sockets.
 Each connection to the DBus daemon socket creates two file descriptors.
 One is for reading. One is for writing.
 
-As we saw in [file descriptors](../linux/file-descriptors.mdx),
+As we saw in [file descriptors](../os/file-descriptors.mdx),
 each connection to a file creates a file descriptor.
 That's how each connection becomes full duplex.
 
-See [sockets](./sockets.mdx#file-descriptors-for-sockets) for more details.
+See [sockets](../os/sockets.mdx#file-descriptors-for-sockets) for more details.
 :::
 
 ## Use cases
 
-For example, you connect to a new WiFi network. The Network Manager daemon must tell the user.
+For example, you connect to a new Wi-Fi network. The Network Manager daemon must tell the user.
 It uses DBus for this.
 The network manager sends the result to the DBus daemon.
 The daemon forwards it to the Desktop app. The app then shows the notification.

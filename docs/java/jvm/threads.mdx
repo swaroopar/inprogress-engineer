@@ -5,44 +5,42 @@ import { ThemeImage } from '../../../src/components/ThemeImage';
 In Java, all threads are created during the startup of the application.
 This is because creating threads is a resource intensive process.
 
+Threads are created by passing a reference to the function the thread must execute.
+
 :::tip Thread Resources
 Every thread also has memory allocated in RAM
 and will remain until the thread is alive.
 :::
+
+<ThemeImage src='/img/jvm-threads-relation.excalidraw.png' alt='thread-layers' />
 
 :::danger Thread stack
 It's important to understand how stacks work under each thread.
 See [code execution](./code-execution.mdx) page to understand how the stack is used for code execution.
 :::
 
-Threads are created and are in an infinite loop waiting for tasks.
+## Thread Pools
 
-When the main thread of the application receives the request,
+When the poller or the acceptor thread of the application receives the request,
 it just passes the request to the task queue from which the already created threads will pick up the work.
 
-<ThemeImage src='/img/jvm-threads-relation.excalidraw.png' alt='thread-layers' />
+:::warning What are sleeping threads?
+The thread creation function of the OS expects also a pointer to the function the thread must execute.
+Java enforces the same. A runnable must be passed to the thread creation function.
 
-:::warning Sleeping Threads
-Once the thread is created,
-it's only task is to pick up tasks from the task queue.
-The code of the thread starts with this loop.
-
-This is a blocking queue,
-which means when the queue is empty,
-the logic behind the **take** method will put the thread to sleep
+In case of sleeping threads, this runnable is the function that looks for tasks in a blocking queue.
+Which means, when the queue is empty, then **take** method will put the thread to sleep
 until anything is added to the queue.
 :::
 
-<ThemeImage src='/img/threads.excalidraw.png' alt='thread pool' />
+<ThemeImage src='/img/java-jvm-threads.excalidraw.png' alt='thread pool' />
 
 ## Starting multiple threads
 
-JVM always creates the main thread itself and
-if the application code creates more threads,
-it will just execute the thread creation code in the main thread.
+When the JVM is executed, the OS creates the main thread of the process.
+This happens automatically.
 
-When a new thread is created, JVM will create a new thread object in the heap memory
-and will also create a corresponding OS thread.
+This main thread then executes other code which creates multiple other threads within the same process.
 
 ## Inter Thread Communication
 
@@ -53,7 +51,7 @@ Threads can communicate between each other using **static**, **volatile**, **ato
 3. atomic - These are special variables where the update is allowed to be performed
    only when you pass the previous value and
    if the previous passed value is really the previous known value of the variable.
-   Otherwise the update is rejected.
+   Otherwise, the update is rejected.
 4. synchronous - A block of code that can be executed by only one thread at a time.
    Other threads are paused until then.
 
