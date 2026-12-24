@@ -1,0 +1,19 @@
+import { ThemeImage } from '../../src/components/ThemeImage';
+
+# Controllers
+
+Two types of controllers exists in the hardware.
+
+1. Host Controller - It takes care of only the communication between CPU and the devices.
+2. Device Controller - It's running inside the device and understands the requests, handles it and send response back.
+
+<ThemeImage src='/img/computers-device-controllers.excalidraw.png' alt='device-controllers' />
+
+:::tip Software for working with device controllers
+
+1. **Controller drivers** - Read data from and write data to the device controller.
+2. **Device drivers** - Talk to the device that's linked to the controller.
+
+For example, USB stick storage driver asks - read block 500,
+xHCI driver wraps that into USB packets and sends them
+:::

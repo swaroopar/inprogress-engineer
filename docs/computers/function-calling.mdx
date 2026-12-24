@@ -24,6 +24,11 @@ When a function is called, the CPU does the following:
 Stack is region in the process's [memory space](./process-memory.mdx).
 This is just the regular [stack and frame data structure](../data-structures/stacks.mdx#frame-concept).
 
+:::danger frame for each function
+Every function gets its down frame in the stack.
+The instructions are generated to work using offsets with in that frame.
+:::
+
 :::warning CPU doesn't know about stacks and frames
 It just executes instructions in the native code.
 This code manages stacks and
@@ -41,12 +46,18 @@ These are nothing but memory addresses in the process's memory space.
 
 ## Function Call Instructions
 
-CALL - Calls a function.
-This includes pushing the current code address to the stack and
-set IP to new function's code address.
+- **CALL** - Calls a function.
+  This includes pushing the current code address to the stack and
+  set IP to new function's code address.
 
-RET - Returns from a function.
-This involves popping the return address off the stack and jumping back to that address.
+- **LEAVE** - It does two things.
+
+1. Clears the function's stack and brings RSP to the second location of the stack which holds the RBP of calling
+   function.
+2. Then also reads the value and updates RBP to point to the RBP of the calling function.
+
+- **RET** - Returns from a function.
+  This involves popping the return address off the stack and jumping back to that address.
 
 :::important RET is only about returning control
 RET at native level is only about returning control to previous code address where it was left.
@@ -57,7 +68,9 @@ The **returned value** is stored at a CPU register which the calling method know
 It's the responsibility of the called method later copy it from the register to stack.
 :::
 
-## Ensuring Stack Balance
+<ThemeImage src='/img/computers-function-calling-stack.excalidraw.png' alt='function stack' />
+
+## Ensuring Stack Balance - ABI
 
 Whenever a function is called,
 it's the responsibility of the native code to ensure the stack is cleared.
