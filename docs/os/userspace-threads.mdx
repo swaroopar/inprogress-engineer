@@ -1,2 +1,38 @@
+import { ThemeImage } from '../../src/components/ThemeImage';
+
 # Userspace Threads
 
+Userspace threads are virtual threads that run on the same kernel thread.
+
+## How virtual threads run on a kernel thread?
+
+Kernel threads simply execute one single program instruction after instruction.
+
+In case of userspace threads, there is just one orchestrator thread that's switching and running multiple threads.
+Important is that virtual thread co-operatively yields itself.
+This yield is a function of orchestrator which switches the task.
+The original user thread just sees yield as a void function that took too long.
+
+The yielding process fully replaces the stack and registers.
+
+:::important Handling within limits
+
+1. The orchestrator runs its code using registers that aren't touched by the code executed in the virtual thread.
+2. Orchestrator doesn't touch the kernel space or kernel objects at all.
+
+When a kernel looks at the **task object** of the thread,
+it only sees whatever virtual thread is currently active.
+The task object is never touched by the userspace program.
+:::
+
+<ThemeImage src='/img/os-userspace-threads.excalidraw.png' alt='userspace-thread-switch' />
+
+:::warning kernel level switching
+When the kernel itself switches the thread due to IO, then the entire carrier thread is put to sleep.
+The userspace has no control over it.
+
+This means all userspace threads on this main thread are also not being executed.
+It's the responsibility of the orchestrator to ensure all such calls not to reach the kernel itself.
+Example a normal sleep must not be handled by kernel.
+Instead, the framework writes its own sleep such that the virtual thread is only put to sleep.
+:::
