@@ -8,9 +8,16 @@ which says that a specific local branch is linked to a specific remote branch.
 
 They're two **parallel** branches, which aren't connected in any way.
 
+:::warning branch isn't an object
+A branch isn't an object in GIT. It's just a ref which points to a commit object.
+:::
+
 :::tip remote to local relation
 All relation to GIT local to remote branches are stored in the metadata of the local repository.
 It's defined in the `.git/config` file.
+
+This is just a default setting.
+The local and remote branch are just two independent branches.
 :::
 
 ## Fetch
@@ -24,3 +31,10 @@ When you are making changes to your local branch,
 - GIT fetch updates the local repository of the origin branch.
 
 <ThemeImage src='/img/git-branches-remote.excalidraw.png' alt='git-branch' />
+
+:::important Mental model for pull vs fetch
+Pull was always used by Linux users to get the latest changes from the remote into their local.
+This verb was always used and the same is used in GIT.
+
+Fetch is just fetching information but not applying it on top of the local branch.
+:::

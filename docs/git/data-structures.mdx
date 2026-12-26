@@ -15,18 +15,18 @@ Keep both in mind when you work with repositories.
 1. **Commit History** - This is just ONE acyclic graph data structure.
 2. **Trees** - There exists 1 to N trees based on different branches, different heads, etc.
 
-**Remember:** All these data structures exist on the filesystem
+**Remember:** All these data structures are persisted on the filesystem
 as files inside the `.git/objects` directory.
 :::
 
-:::important folder structure matters
-The repository structure isn't stored as the same folder structure inside **.git/objects**.
+:::important Repository structure isn't stored as folder structure
+The repository structure isn't stored as the same repository structure inside **.git/objects**.
 
 GIT spreads the data across folders.
 This keeps the spread even and avoids too many files in one folder.
 
 - Base folders are created with 2 characters.
-  A SHA-1 hash uses 0-9 and A-F.
+  An SHA-1 hash uses 0-9 and A-F.
   A hash has 256 possible first two characters.
 - Every hash, for a commit, a file, or a tree, starts with one of these 256 combinations.
 - GIT spreads the data across these folders by the first two characters.
@@ -36,14 +36,39 @@ This keeps the spread even and avoids too many files in one folder.
 
 <ThemeImage src='/img/git-storage-structure.excalidraw.png' alt='Git Storage Structure' />
 
+## Blob Object
+
+This is the object that holds the content of a file.
+
+## Tree Objects
+
 Each tree node is a file on the filesystem. It holds pointers to the objects inside it.
-A directory holds pointers to files and sub-directories.
-A pointer is just the file name of the object.
-GIT then looks up files by their hash names to get the next level of objects.
+A directory holds pointers to files and child directories.
+A pointer is just the file name of the object and the hash of it.
+GIT then looks up files by their hash names to get its content or next level of objects.
+
+:::tip Mental model for trees
+A tree is an object that represents a folder in the filesystem.
+It holds pointers to files and child directories.
+
+**It's the only place where the file names are stored.**
+This is also how file renames work.
+The tree object of the parent directory is updated with the new file name and the hash of the file object.
+The file object itself is unchanged.
+:::
+
+## Commit Objects
+
+### Commit to tree link
+
+Every commit object links to the root tree object.
+When you check out a commit,
+GIT gets the whole tree structure from that root.
 
 :::danger Every commit's a snapshot
 Every commit in GIT points to a root tree object.
-Every commit gets its own **filesystem snapshot** of the whole project.
+This is why every commit is a snapshot of the whole repository.
+Using the root tree object, GIT can get the whole repository structure and content.
 :::
 
 :::important Change leading to new tree objects
@@ -56,16 +81,24 @@ This shared structure makes GIT efficient in storage.
 And keeping full files, not just diffs, makes it fast.
 :::
 
-## Commit to tree link
-
-Every commit object links to the root tree object.
-When you check out a commit,
-GIT gets the whole tree structure from that root.
-
-## Root commit
+### Root commit
 
 Every tree object is immutable.
 If anything in a folder changes, a file or a subdirectory,
 GIT creates a new tree for that folder and all parent folders up to the root.
 
-Unchanged sub-trees are reused across commits.
+Unchanged child trees are reused across commits.
+
+## Tag
+
+Tag is also a special type of object even though it refers to a commit object.
+It additionally contains a tag name, tagger name, and a message.
+
+:::important objects vs refs
+Objects are the actual data stored in the `.git/objects` folder.
+Refs are just pointers to these objects.
+A ref can point to a commit object, a tag object, or even a tree object.
+
+Branch, tag, and HEAD are all refs.
+They don't hold any data themselves. They just point to the actual objects.
+:::
