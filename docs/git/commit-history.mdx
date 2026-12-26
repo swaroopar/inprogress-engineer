@@ -6,10 +6,10 @@ import { ThemeImage } from '../../src/components/ThemeImage';
 
 Important to know is that it's a type of **merge**.
 This means, every commit points to exactly one parent commit.
-Here the commits are directly added to the top most commit as it's child.
+Here the commits are directly added to the top most commit as its child.
 
 :::tip FF merge is the default
-GIT will always try to do a fast forward merge if possible.
+GIT will always try to do a fast-forward merge if possible.
 This means, if there are no new commits on the target branch,
 it will just move the HEAD pointer to the latest commit of the source branch.
 :::
@@ -37,7 +37,7 @@ One thing to keep in mind is that the filesystem snapshot is taken as-is
 when such a merge is done.
 
 :::warning Commits are merged as-is
-In case of fast forward merge, new commits are created on top of the current branch.
+In case of fast-forward merge, new commits are created on top of the current branch.
 Meaning, a new tree is created based on the filesystem state.
 
 For a merge commit, the commits are merged as it is.

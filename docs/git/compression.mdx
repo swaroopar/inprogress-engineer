@@ -1,0 +1,41 @@
+import { ThemeImage } from '../../src/components/ThemeImage';
+
+# Compression
+
+GIT does two types of compression to save space.
+
+1. **zlib** - this is the compression used for each object.
+   It compresses the object and stores it in the `.git/objects` folder.
+2. **packfile** - this is the compression used for multiple objects.
+
+<ThemeImage src='/img/git-compression.excalidraw.png' alt='git-compression' />
+
+:::important packfile contents
+Packfile contains an index file which has the hash of each object and its offset in the packfile.
+
+Every object referred in the packfile can be constructed fully using the same packfile.
+This means if a file has multiple versions,
+the packfile will contain the latest version and the delta of the previous versions.
+Or there can be multiple packfiles which contains one original version and the delta of the other versions.
+:::
+
+:::warning GC process
+GIT has a garbage collection process which runs automatically when we run GIT commit, fetch or rebase commands.
+
+It's this process which creates packfiles and removes loose objects from the `.git/objects` folder.
+:::
+
+## Index and Packfile
+
+Packfile is used for transport between local and remote repositories.
+It's created by the client and pushed.
+The server creates one when the client fetches it.
+Whereas index is something built when a packfile is received and processed for the first time.
+
+:::tip creating index from packfile
+Packfiles contains entries.
+Each entry has a type and the size of that entry.
+This is then used to create an index file which contains the hash of each object and its offset in the packfile.
+:::
+
+<ThemeImage src='/img/git-packfiles.excalidraw.png' alt='git-packfiles' />
