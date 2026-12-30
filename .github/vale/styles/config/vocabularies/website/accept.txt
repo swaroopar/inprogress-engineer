@@ -247,4 +247,4 @@ polynomially
 microcontrollers
 zlib
 (?i)Packfile(.*)
-relying
+(?i)relying
