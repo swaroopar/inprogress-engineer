@@ -1,0 +1,27 @@
+# Q, K and V
+
+Query, key and value are 3 different views of the same token.
+The meaning of these views are used during the attention process.
+
+:::tip Analogy with Redis database
+
+- **Query** - it refers to what the token is looking for.
+  This is same as the GET in Redis.
+- **Key** - In Redis the query is directly used to check for value.
+  In case of attention, the query is compared with all the available keys.
+  The most closet key then gets highest value.
+- **Value** - The value then means which of the available token gives the highest valuable output to the query.
+  :::
+
+## Attention Heads
+
+1. MHA - Multi head attention. This is the most basic one.
+   For every Q Weight, there is a K and V weight matrix.
+2. GQA - Grouped Query attention. This is the most used one in production.
+   Here for every multiple Q weight matrices use the same K and V weight matrices.
+3. MQA - Multi Query Attention.
+   Here all Q heads in a layer uses the same K and V heads.
+
+:::important how GQA and MQA scales
+The weights in the training are tuned such a way that the quality remains same even with lesser K and V matrices.
+:::

@@ -60,3 +60,12 @@ Agent is the LLM plus the entire system surrounding it - Chat bot, tools, databa
 - [Chain-of-Thought prompting](https://arxiv.org/abs/2201.11903)
 - [ReAct: Reason + Act](https://arxiv.org/abs/2210.03629)
   :::
+
+:::important Activations vs Hidden state
+
+- Activations are any computation result in the LLM's computational graph.
+- Hidden state is only specific states where the computational output still refers to different representations of
+  input tokens.
+
+Every hidden state is also an activation but every activation isn't a hidden state.
+There are some intermediate computations also in the model which

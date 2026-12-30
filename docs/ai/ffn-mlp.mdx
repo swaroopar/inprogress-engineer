@@ -2,9 +2,7 @@ import { ThemeImage } from '../../src/components/ThemeImage';
 
 # Feed Forward Networks
 
-Feed Forward Networks (FFN), also called Multi Layer Perceptron(MLP), are a block in every transformer layer.
-
-The execution of the FFN/MLP is also what's called as **activation**.
+Feed Forward Networks (FFN), also called Multi Layer Perceptron(MLP), is a block in every transformer layer.
 
 :::danger Size of parameters
 In an LLM, the FFN modules hold far more parameters than the attention modules.
@@ -17,7 +15,7 @@ In an LLM, the FFN modules hold far more parameters than the attention modules.
 Attention is only about relation between the tokens in the context.
 Whereas, FFN/MLP is mainly about adding trained knowledge and factual information.
 
-When the attention block is done, its hidden weights go into the FFN block.
+When the attention block is done, its hidden state go into the FFN block.
 The FFN block makes the final output vector for the token.
 :::
 

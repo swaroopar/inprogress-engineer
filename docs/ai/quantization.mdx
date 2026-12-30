@@ -14,13 +14,21 @@ to convert them back to floating point values for the actual calculations.
 This also why we've quantization for KV Cache.
 :::
 
-:::info history of the word
-Quanta means discrete packets.
-The word was first coined when the flow of lights was discovered not to be continuous,
-instead it travels in packets called Quants.
+:::info Quants not only for weights
+Quants aren't only for weights.
+Even KV Cache, activations are also quantized.
+
+KV Cache quantization so that the memory used to store cache is less.
+In case of activations, the intermediate computation itself is quantized for speed.
 :::
 
-<ThemeImage src='/img/ai-quantization.excalidraw.png' alt='ai-quantization' />
+## Group Size and Scale
+
+They both refer to the metadata in the model weights.
+
+- **scale** - value tells the value which the quantized values must be multiplied to get the original value back.
+- **group size** - It's another value that says how many of the next weights have this specific scale value.
+- <ThemeImage src='/img/ai-quantization.excalidraw.png' alt='ai-quantization' />
 
 :::warning Not for entire weight model
 The quantization doesn't happen to the entire weight matrix at once.
