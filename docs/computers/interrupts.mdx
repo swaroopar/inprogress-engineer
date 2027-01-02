@@ -1,21 +1,23 @@
 import { ThemeImage } from '../../src/components/ThemeImage';
 
-# Interrupt Handlers
+# Interrupts
 
 :::warning Why we need interrupt handlers?
 This is a CPU feature.
 CPU executes whatever code is available at the instruction pointer.
 It can't simply directly handover or call the kernel code like a function call.
 
-It will use its hardware circuits to copy existing CPU state to a stack
-and also update the interrupt handler's code location to the instruction pointer register itself.
+The CPU is informed electrically about an interrupt.
+In modern systems, the CPU contains fixed microcode.
+This microcode is then executed which reads the interrupt type
+and updates the instruction pointer to the address of that specific interrupt handler.
 :::
 
 <ThemeImage src='/img/computer-cpu-interrupt-handler.excalidraw.png' alt='interrupt handlers' />
 
 ## Interrupt Vector Table
 
-This table maps each interrupt id to the **address** of its handler.
+This table maps each interrupt id to the **memory address** of its handler code.
 
 :::tip why is it called vector
 It's called a vector table because this table shows the direction where to go.
@@ -23,38 +25,57 @@ It's called a vector table because this table shows the direction where to go.
 
 ## Hardware Interrupts
 
-For hardware interrupts, the table holds the list of device drivers.
-Interrupt handlers are part of the device driver.
+These are the interrupts coming from the hardware.
+It always means the current execution must be stopped and the interrupt must be handled.
 
-1. During boot, the BIOS reads each device's config needs.
-   It assigns an IRQ ID to each device and stores it in the config space.
-2. During kernel init, each device driver reads the IRQ ID
-   from its device's config space. It then updates the IVT with its handler address
-   for that IRQ ID.
+1. During boot, kernel also scans all available devices and maps the devices to the drivers available.
+2. It then uses this information to build the interrupt table.
 
 <ThemeImage src='/img/linux-hardware-interrupt-handler.excalidraw.png' alt='system call' />
 
-:::important Polling Interrupts
-For hardware interrupts, the CPU polls the interrupt flag at set intervals.
-
-This is why interrupts are always **asynchronous**.
+:::important Interrupt deduction
+The CPU circuit is wired so that, at the end of every instruction there is check.
+The check decides if it can fetch the next instruction of the current code, or start the interrupt sequence.
 :::
 
 ## Software Interrupts
 
-This interrupt comes from userspace apps to the kernel. It asks for a service from the operating system.
-
+This interrupt comes from userspace apps to the kernel.
 During boot, the kernel registers itself as one of the handlers in the IVT table.
 
-These software interrupts are called **system calls**.
+:::danger where it's used in modern systems?
+This feature is used currently only for native program debugging.
+The debugger adds the breakpoint at necessary locations in the native application.
 
-:::info ID of the software interrupt handler
-In case of Linux, the ID of the software interrupt handler in the IVT is always 128 (`0x80`)
+The communication between the debugger and the actual application happens via software interrupts.
+:::
 
-IRET is the instruction that switches the CPU mode back to user mode.
+:::warning Is it same as system calls?
+System calls in older systems were also implemented as software interrupts.
+This isn't the case anymore.
 :::
 
 <ThemeImage src='/img/software-interrupt-handler.excalidraw.png' alt='system call' />
+
+## Interrupt Handlers
+
+In most cases the interrupt handlers take care of copying the register and stack data of current thread.
+It then goes ahead does the actual work.
+
+The actual work is mostly split into two things - The hardware and the software interrupt handlers.
+
+1. **Hardware Interrupt Handler** - This mostly includes also the device and controller driver logic.
+   It's task mainly ends by copying the data into the RAM or
+   just acknowledging the request when used with DMA.
+2. **Software Interrupt Handler** - This is then takes care of waking up the actual process that needs this data,
+   scheduling the paused thread, putting back the old thread that was interrupted, etc.
+
+:::warning why two different handlers?
+When the hardware interrupt handlers are executed, no other interrupts can come at all.
+
+This is exactly why hardware interrupt handlers are special and also small.
+It simply then calls **itself** the software interrupt handler.
+:::
 
 ## Inter Processor Interrupts
 
